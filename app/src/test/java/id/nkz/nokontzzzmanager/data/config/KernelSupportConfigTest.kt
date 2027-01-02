@@ -10,8 +10,8 @@ class KernelSupportConfigTest {
     // --- supportedSignatures ---
 
     @Test
-    fun `default config contains 8 signatures`() {
-        assertEquals(8, config.supportedSignatures.size)
+    fun `default config contains 9 signatures`() {
+        assertEquals(9, config.supportedSignatures.size)
     }
 
     @Test
@@ -31,7 +31,7 @@ class KernelSupportConfigTest {
 
     @Test
     fun `all expected signatures are present`() {
-        val expected = listOf("Lunar", "N0Kontzzz", "N0kernel", "FusionX", "perf+", "Oxygen+", "dead-butterflies", "pitchkernel")
+        val expected = listOf("Lunar", "N0Kontzzz", "N0kernel", "FusionX", "perf+", "Oxygen+", "dead-butterflies", "pitchkernel", "R12")
         assertTrue(config.supportedSignatures.containsAll(expected))
     }
 

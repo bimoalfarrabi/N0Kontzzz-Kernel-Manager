@@ -9,7 +9,8 @@ data class KernelSupportConfig(
         "perf+",
         "Oxygen+",
         "dead-butterflies",
-        "pitchkernel"
+        "pitchkernel",
+        "R12"
     ),
 
     val kernelHosts: Map<String, List<String>> = mapOf(
