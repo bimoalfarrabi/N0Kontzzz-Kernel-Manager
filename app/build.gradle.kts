@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.ksp)
@@ -52,22 +54,50 @@ abstract class BuildNativeTelemetryTask @Inject constructor(
     }
 }
 
+// Kredensial signing dibaca dari keystore.properties di root proyek (git-ignored).
+// Tanpa file itu, build release tetap jalan tapi menghasilkan APK unsigned.
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+val keystoreProperties = Properties().apply {
+    if (keystorePropertiesFile.exists()) {
+        keystorePropertiesFile.inputStream().use { load(it) }
+    }
+}
+val hasKeystore = keystorePropertiesFile.exists()
+
 configure <com.android.build.api.dsl.ApplicationExtension> {
     namespace = "id.nkz.nokontzzzmanager"
     compileSdk = 37
+    compileSdkMinor = 2
 
     defaultConfig {
         applicationId = "id.nkz.nokontzzzmanager"
         minSdk = 31
         targetSdk = 36
-        versionCode = 122
-        versionName = "2.0.0-beta"
+        versionCode = 123
+        versionName = "2.0.0"
+    }
+    signingConfigs {
+        if (hasKeystore) {
+            create("release") {
+                storeFile = rootProject.file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
     }
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            if (hasKeystore) {
+                signingConfig = signingConfigs.getByName("release")
+            } else {
+                logger.lifecycle(
+                    "keystore.properties tidak ada — APK release akan UNSIGNED."
+                )
+            }
         }
     }
     compileOptions {
