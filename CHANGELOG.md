@@ -1,53 +1,53 @@
 # Changelog
 
-Semua perubahan penting proyek ini didokumentasikan di file ini.
-Format versi mengikuti versionName di `app/build.gradle.kts` dan tag rilis.
+All notable changes to this project are documented in this file.
+Versioning follows `versionName` in `app/build.gradle.kts` and release tags.
 
 ## [2.0.0] - 2027-01-02
 
-Rilis mayor pertama setelah 1.7.1, mencakup seluruh perubahan sejak tag `1.7.1`.
+First major release after 1.7.1, covering all changes since tag `1.7.1`.
 
 ### Features
-- Menambahkan dukungan kernel `dead-butterflies`, `pitchkernel`, dan `R12`.
-- Memperluas deteksi kernel E404R; pencocokan berbasis string tanpa host check.
-- Menambahkan layer telemetry native Rust (JNI) dengan fallback Kotlin, beserta prebuilt `libnkm_telemetry.so` untuk `arm64-v8a`.
-- Menambahkan unit test untuk `CompressionUtils`, `SysfsHelper`, `DexoptRepository`, `AppProfileEntity`, `CustomTunableRepository`, `KernelFeatureRepository`, dan `KernelSupportConfig`.
-- Memperluas deskripsi fitur di `FeatureInfoDialog`.
-- Menambahkan CI build APK debug dan release bertanda tangan, beserta publikasi GitHub Release.
+- Added kernel support for `dead-butterflies`, `pitchkernel`, and `R12`.
+- Expanded E404R kernel detection; string match only without host check.
+- Added Rust native telemetry layer (JNI) with Kotlin fallback, plus prebuilt `libnkm_telemetry.so` for `arm64-v8a`.
+- Added unit tests for `CompressionUtils`, `SysfsHelper`, `DexoptRepository`, `AppProfileEntity`, `CustomTunableRepository`, `KernelFeatureRepository`, and `KernelSupportConfig`.
+- Expanded feature descriptions in `FeatureInfoDialog`.
+- Added CI for signed debug and release APK builds, including GitHub Release publishing.
 
 ### Fixes
-- Memperbaiki sinkronisasi background blocker list.
-- Memperbaiki label CPU cluster, race saat loading cluster, dan stale entry pada dynamic topology.
-- Menyimpan riwayat grafik saat flow restart.
-- Mengganti `collectAsState` dengan `collectAsStateWithLifecycle` di HomeScreen.
-- Memindahkan update notifikasi `BatteryMonitorService` dan `AppMonitorService` dari main thread.
-- Menghapus force-unwrap dan null assertion di seluruh codebase.
-- Mengaktifkan Room schema export tanpa destructive migration.
-- Memperbaiki konsistensi satuan, thread safety, dan menghapus dead code.
-- Memperbaiki wiring dialog cluster card di TuningScreen.
-- Menghapus host check untuk kernel E404R.
-- Memperbaiki dukungan `R12` pada daftar signature kernel.
+- Fixed background blocker list synchronization logic.
+- Fixed CPU cluster labels, cluster loading race, and stale entries on dynamic topology.
+- Persisted graph history across flow restarts.
+- Replaced `collectAsState` with `collectAsStateWithLifecycle` in HomeScreen.
+- Moved notification updates off the main thread in `BatteryMonitorService` and `AppMonitorService`.
+- Removed force-unwraps and null assertions across the codebase.
+- Enabled Room schema export without destructive migration.
+- Fixed unit consistency, thread safety, and removed dead code.
+- Fixed cluster card dialog wiring in TuningScreen.
+- Removed host check for E404R kernel.
+- Fixed `R12` support in the kernel signature list.
 
 ### Performance
-- Menghentikan polling realtime saat Activity tidak `RESUMED`.
-- Deduplikasi panggilan JNI dan menghapus `runBlocking` dari polling memory.
-- Mengurangi overhead shell SELinux dan full re-fetch GPU.
-- Menghapus magic delay di `loadCpuData` dan `loadRamData`.
-- Menghilangkan periodic main-thread wakeup di `BatteryMonitorService`.
+- Stopped realtime polling when Activity is not `RESUMED`.
+- Deduplicated JNI calls and removed `runBlocking` from memory polling.
+- Reduced SELinux shell overhead and dropped full GPU re-fetch.
+- Removed magic delays in `loadCpuData` and `loadRamData`.
+- Eliminated periodic main-thread wakeups in `BatteryMonitorService`.
 
 ### Refactor
-- Memecah screen besar menjadi dialog/card terpisah dan merapikan struktur UI.
-- Menata `PreferenceManager` dengan pemisah domain.
-- Mengekstrak `KernelFeatureRepository`, `SysfsHelper`, `KernelInfoProvider`, dan monitor CPU/Battery/Memory.
-- Konsolidasi viewmodel dan sentralisasi shape dialog (`NkmDialog`).
+- Split large screens into extracted dialogs/cards and cleaned up UI structure.
+- Organized `PreferenceManager` with domain section dividers.
+- Extracted `KernelFeatureRepository`, `SysfsHelper`, `KernelInfoProvider`, and CPU/Battery/Memory monitors.
+- Consolidated viewmodels and centralized dialog shapes (`NkmDialog`).
 
 ### Build & CI
-- Mengaktifkan `isShrinkResources` untuk build release.
-- Menaikkan `compileSdk` ke 37 dan `compileSdkMinor` ke 2.
-- Menandatangani APK release melalui `keystore.properties` / repository secrets.
-- Menambahkan workflow CI untuk build APK debug + release dan GitHub Release.
-- Menurunkan Kotlin ke `2.4.21` agar kompatibel dengan Hilt 2.61 (`kotlin-metadata-jvm` maksimal 2.4.0).
-- Untrack artifact build `app/release` dan memperbarui `.gitignore`.
+- Enabled `isShrinkResources` for release builds.
+- Raised `compileSdk` to 37 and `compileSdkMinor` to 2.
+- Signed release APKs via `keystore.properties` / repository secrets.
+- Added CI workflow to build debug + release APKs and publish GitHub Releases.
+- Downgraded Kotlin to `2.4.21` for Hilt 2.61 compatibility (`kotlin-metadata-jvm` supports up to 2.4.0).
+- Untracked `app/release` build artifacts and updated `.gitignore`.
 
 ### Dependencies
-- Memperbarui Compose BOM `2026.12.00`, Material3 `1.6.0-alpha03`, AGP `9.5.3`, Gradle `9.9.4`, Hilt `2.61`, KSP `2.3.16`, Room `2.8.5`, Robolectric `4.18.1`, Guava `33.8.0-android`, dan dependensi lainnya.
+- Updated Compose BOM `2026.12.00`, Material3 `1.6.0-alpha03`, AGP `9.5.3`, Gradle `9.9.4`, Hilt `2.61`, KSP `2.3.16`, Room `2.8.5`, Robolectric `4.18.1`, Guava `33.8.0-android`, and other dependencies.
